@@ -1,8 +1,15 @@
 import { hr } from 'date-fns/locale'
 import React, { useEffect, useMemo, useState } from 'react'
 import Mak from './Mak'
+import Piple from '..modules/Piple'
 const Astra = () => {
 let [siong,setsiong]=useState<number>(0)
+let [piplelist,setPipleList]=useState<Piple[]>([])
+let addPiple=(newPiple:Piple)=>{
+  setPipleList([...piplelist,newPiple])
+}
+
+console.log('piple list>>',piplelist)
   type song = {
     name: string,
     age: number,
@@ -63,7 +70,7 @@ let cor=useMemo(mot,[])
       {hrom}
       <button onClick={() => sethrom(hrom += 1)}>add</button>
       <button onClick={()=>setsiong(siong)}>pop</button>
-      <Mak/>
+      <Mak addPiple={addPiple}/>
     </>
   )
 }
