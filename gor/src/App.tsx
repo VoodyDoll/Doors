@@ -29,6 +29,8 @@ let tools:string[]=['god','finger','hamm']
       {format(add(new Date(),{ days: 1 }), 'do MMMM yyyy')}<br/>
       {solo}
     {bobr.name}
+    
+    {/* <p className='hooh'></p> */}
     </>
   )
 }

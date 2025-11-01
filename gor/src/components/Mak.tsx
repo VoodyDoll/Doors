@@ -1,5 +1,6 @@
 import React, { useState, type ChangeEvent, type FormEvent, FC } from 'react'
 import Piple from '../modules/Piple'
+
 interface MakProps {
   addPiple: (newPiple: Piple) => void
 }
@@ -12,7 +13,7 @@ const Mak: FC<MakProps> = ({ addPiple }) => {
   let handelChange = (e: ChangeEvent<HTMLInputElement>) => {
     let { name, value } = e.target
     setDated({ ...dated, [name]: value })
-    // console.log(name,age)
+    
   }
   let hendleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -23,11 +24,11 @@ const Mak: FC<MakProps> = ({ addPiple }) => {
       age,
       iq
     })
+    
    }
-
-    console.log(e.target)
+    // console.log(e.target)
   }
-  console.log(dated)
+  // console.log(dated)
   return (
     <>
       <div>Mak</div>
