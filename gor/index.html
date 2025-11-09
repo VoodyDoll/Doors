@@ -7,8 +7,12 @@
     <title>gor</title>
   </head>
   <body>
-    <div id="root"></div>
+   <div id="parent" style="z-index: 0;">
+    <div id="child" style="z-index: 1000;">
     <div id="loos"></div>
+    </div>
+    <div id="root"></div>
+ </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

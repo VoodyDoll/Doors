@@ -3,7 +3,10 @@ import React, { useEffect, useMemo, useState } from 'react'
 import Mak from './Mak'
 import Piple from '..modules/Piple'
 import Manipula from './Manipula'
+import Redux from './Redux'
+
 const Astra = () => {
+  
   let [siong, setsiong] = useState<number>(0)
   let [piplelist, setPipleList] = useState<Piple[]>([])
   let addPiple = (newPiple: Piple) => {
@@ -73,6 +76,7 @@ const Astra = () => {
       <button onClick={() => setsiong(siong)}>pop</button>
       <Mak addPiple={addPiple} />
       <Manipula></Manipula>
+      <Redux></Redux>
     </>
   )
 }
