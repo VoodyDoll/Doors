@@ -1,16 +1,20 @@
 import React, { useState } from 'react'
 
 const Mora = () => {
-  const initialState = { age: '', nadir: '' }
+  let initialState = { age: '', nadir: '',iq:'',rank:'',sale:'' }
   let [named, setNamed] = useState(initialState)
 
   let handelChange = (e) => {
-    let { name, value } = e.target
-    setNamed({ ...named, [name]: value })
+    // console.log(e.target.id)
+    let { id, value } = e.target
+    setNamed({ ...named, [id]: value })
 
   }
 
-  let setDel = () => {
+  let setDate = () => {
+    if (named.age && named.nadir && named.iq && named.rank && named.sale) {
+      console.log(named)
+    }    
     setNamed(initialState)
   }
 
@@ -18,9 +22,12 @@ const Mora = () => {
   return (
     <>
       <div>Mora</div>
-      <input type="text" name='age' onChange={handelChange} value={named.age} /><br />
-      <input type="text" name='nadir' onChange={handelChange} value={named.nadir} /><br />
-      <input type="button" onClick={setDel} value='Ok' />
+      <input type="text" id='age' onChange={handelChange} value={named.age} /><br />
+      <input type="text" id='nadir' onChange={handelChange} value={named.nadir} /><br />
+      <input type="text" id='iq' onChange={handelChange} value={named.iq} /><br />
+      <input type="text" id='rank' onChange={handelChange} value={named.rank} /><br />
+      <input type="text" id='sale' onChange={handelChange} value={named.sale} /><br />
+      <input type="button" onClick={setDate} value='Ok' />
       {/* {console.log(named)} */}
     </>
   )

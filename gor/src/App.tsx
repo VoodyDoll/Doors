@@ -1,50 +1,38 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
 import './App.css'
-import { format, add } from 'date-fns'
-import Astra from './components/Astra.tsx'
+import { Link } from 'react-router-dom'
+import Roota from './components/Roota'
 import { Dialog } from '@headlessui/react'
 import { useState } from 'react'
+
 function App() {
-  
-  let [dota,setDota]=useState<Boolean>(false)
-  let hromos=(nim:string)=>{
-    console.log(nim)
-  }
-let tools:string[]=['god','finger','hamm']
-  let solo: number = 15
+  let [dota, setDota] = useState<Boolean>(false)
 
-  type pisa = {
-    name: string,
-    age?: number
-  }
-
-  let bobr: pisa = {
-    name: 'horh',
-    age: 12
-  }
   return (
     <>
-<button onClick={()=>setDota(true)}>Открыть</button>
-<Dialog  open={dota} onClose={()=>setDota(false)}>
-                <div className='dial'>
-                    <Dialog.Panel className='popa'>
-                        <Dialog.Title>Наше окно</Dialog.Title>
-                        <div>Тут будет счастье</div>
-                        <button onClick={()=>setDota(false)}>Закрыть</button>
-                    </Dialog.Panel>
-                </div>
-            </Dialog>
+      <nav style={{ padding: '20px', borderBottom: '1px solid #ccc', marginBottom: '20px' }}>
+        <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
+          <Link to="/" style={{ textDecoration: 'none', color: '#333', fontWeight: 'bold' }}>Home</Link>
+          <Link to="/astra" style={{ textDecoration: 'none', color: '#333' }}>Astra</Link>
+          <Link to="/redux" style={{ textDecoration: 'none', color: '#333' }}>Redux</Link>
+          <Link to="/menu" style={{ textDecoration: 'none', color: '#333' }}>Menu</Link>
+          <Link to="/mora" style={{ textDecoration: 'none', color: '#333' }}>Mora</Link>
+          <Link to="/vigen" style={{ textDecoration: 'none', color: '#333' }}>Vigen</Link>
+          <Link to="/zoomb" style={{ textDecoration: 'none', color: '#333' }}>Zoomb</Link>
+        </div>
+      </nav>
 
+      <button onClick={() => setDota(true)}>Открыть</button>
+      <Dialog open={dota} onClose={() => setDota(false)}>
+        <div className='dial'>
+          <Dialog.Panel className='popa'>
+            <Dialog.Title>Наше окно</Dialog.Title>
+            <div>Тут будет счастье</div>
+            <button onClick={() => setDota(false)}>Закрыть</button>
+          </Dialog.Panel>
+        </div>
+      </Dialog>
 
-    <Astra hlay={hromos(),tools}/>
-
-      {format(add(new Date(),{ days: 1 }), 'do MMMM yyyy')}<br/>
-      {solo}
-    {bobr.name}
-    
-    {/* <p className='hooh'></p> */}
+      <Roota />
     </>
   )
 }

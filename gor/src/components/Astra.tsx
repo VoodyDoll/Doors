@@ -5,6 +5,7 @@ import Piple from '..modules/Piple'
 import Manipula from './Manipula'
 import Redux from './Redux'
 import Mora from './Mora.jsx'
+import Vigen from './Vigen.js'
 
 
 const Astra = () => {
@@ -57,6 +58,7 @@ const Astra = () => {
 
   return (
     <>
+    <Vigen/>
       {kant('gor')}
       <div>Astra</div>
       {pipa.map((item, index) => {
