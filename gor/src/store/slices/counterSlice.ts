@@ -1,11 +1,11 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
 interface CounterState {
-  value: number
+  value: number[]
 }
 
 const initialState: CounterState = {
-  value: 0,
+  value: [12,45,32],
 }
 
 const counterSlice = createSlice({
@@ -13,7 +13,8 @@ const counterSlice = createSlice({
   initialState,
   reducers: {
     increment: (state) => {
-      state.value += 1
+      state.value = [...state.value,5]
+      console.log(state.value)
     },
     decrement: (state) => {
       state.value -= 1
