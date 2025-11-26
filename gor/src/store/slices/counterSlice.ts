@@ -5,7 +5,7 @@ interface CounterState {
 }
 
 const initialState: CounterState = {
-  value: [12, 45, 32],
+  value: [0],
 }
 
 const counterSlice = createSlice({
@@ -13,8 +13,8 @@ const counterSlice = createSlice({
   initialState,
   reducers: {
     increment: (state) => {
-      state.value = [...state.value, 5]
-      console.log(state.value)
+      
+      state.value += 1
     },
     decrement: (state) => {
       state.value -= 1

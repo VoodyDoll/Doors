@@ -20,7 +20,7 @@ function App() {
           <Link to="/zoomb" style={{ textDecoration: 'none', color: '#333' }}>Zoomb</Link>
         </div>
       </nav>
-
+      {/* элемент модального окна */}
       <button onClick={() => setDota(true)}>Открыть</button>
       <Dialog open={dota} onClose={() => setDota(false)}>
         <div className='dial'>
